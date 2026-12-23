@@ -37,9 +37,11 @@ document.getElementById("bar").style.display=tot>0?"flex":"none";
 document.getElementById("sum").innerText="Jami: "+f(tot);
 }
 function add(id){cart[id]=(cart[id]||0)+1;draw();}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];draw();Object.keys(cart).length?openM():closeM();}
+function del(id){delete cart[id];draw();Object.keys(cart).length?openM():closeM();}
 function openM(){
-let h="",tot=0;for(let id in cart){let x=items.find(a=>a.id==id);if(x){tot+=x.p*cart[id];h+=`<div>${x.n} x${cart[id]} — ${f(x.p*cart[id])}</div>`;}}
-document.getElementById("list").innerHTML=h+`<b style="color:#ff4d94">Jami: ${f(tot)}</b>`;
+let h="",tot=0;for(let id in cart){let x=items.find(a=>a.id==id);if(x){tot+=x.p*cart[id];h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;border-bottom:1px solid #333;padding-bottom:6px"><div><b>${x.n}</b><br><small style="color:#aaa">${f(x.p)} x ${cart[id]}</small></div><div style="display:flex;align-items:center;gap:6px"><button onclick="chg(${id},-1)" style="width:28px;height:28px;border-radius:6px;border:none;background:#333;color:#fff;font-size:16px">-</button><b>${cart[id]}</b><button onclick="chg(${id},1)" style="width:28px;height:28px;border-radius:6px;border:none;background:#ff4d94;color:#fff;font-size:16px">+</button><button onclick="del(${id})" style="border:none;background:none;color:#ff5555;font-size:16px;margin-left:4px">🗑️</button></div></div>`;}}
+document.getElementById("list").innerHTML=h+`<b style="color:#ff4d94;display:block;margin-top:10px">Jami: ${f(tot)}</b>`;
 document.getElementById("modal").style.display="flex";
 }
 function closeM(){document.getElementById("modal").style.display="none";}
