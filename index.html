@@ -31,13 +31,13 @@ const f=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" so'm";
 function draw(){
 document.getElementById("tabs").innerHTML=cats.map(c=>`<button class="tab ${cur===c?'on':''}" onclick="cur='${c.replace(/'/g,"\\'")}';draw()">${c}</button>`).join("");
 const arr=cur==="Hammasi"?items:items.filter(x=>x.c===cur);
-document.getElementById("grid").innerHTML=arr.map(p=>`<div class="card"><div><img src="${p.i}"><b>${p.n}</b><p style="font-size:12px;color:#aaa;margin:4px 0">${p.d}</p></div><div><div style="color:#ff4d94;font-weight:700">${f(p.p)}</div><button class="btn" onclick="add(${p.id})">Savatga ${cart[p.id]?'('+cart[p.id]+')':''}</button></div></div>`).join("");
+document.getElementById("grid").innerHTML=arr.map(p=>`<div class="card"><div><img src="${p.i}"><b>${p.n}</b><p style="font-size:12px;color:#aaa;margin:4px 0">${p.d}</p></div><div><div style="color:#ff4d94;font-weight:700">${f(p.p)}</div>${cart[p.id]?`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><button class="btn" style="width:36px;margin:0;background:#333" onclick="chg(${p.id},-1)">-</button><b>${cart[p.id]}</b><button class="btn" style="width:36px;margin:0" onclick="chg(${p.id},1)">+</button></div>`:`<button class="btn" onclick="add(${p.id})">Savatga</button>`}</div></div>`).join("");
 let tot=0;for(let id in cart){let x=items.find(a=>a.id==id);if(x)tot+=x.p*cart[id];}
 document.getElementById("bar").style.display=tot>0?"flex":"none";
 document.getElementById("sum").innerText="Jami: "+f(tot);
 }
 function add(id){cart[id]=(cart[id]||0)+1;draw();}
-function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];draw();Object.keys(cart).length?openM():closeM();}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];draw();if(document.getElementById("modal").style.display==="flex")Object.keys(cart).length?openM():closeM();}
 function del(id){delete cart[id];draw();Object.keys(cart).length?openM():closeM();}
 function openM(){
 let h="",tot=0;for(let id in cart){let x=items.find(a=>a.id==id);if(x){tot+=x.p*cart[id];h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;border-bottom:1px solid #333;padding-bottom:6px"><div><b>${x.n}</b><br><small style="color:#aaa">${f(x.p)} x ${cart[id]}</small></div><div style="display:flex;align-items:center;gap:6px"><button onclick="chg(${id},-1)" style="width:28px;height:28px;border-radius:6px;border:none;background:#333;color:#fff;font-size:16px">-</button><b>${cart[id]}</b><button onclick="chg(${id},1)" style="width:28px;height:28px;border-radius:6px;border:none;background:#ff4d94;color:#fff;font-size:16px">+</button><button onclick="del(${id})" style="border:none;background:none;color:#ff5555;font-size:16px;margin-left:4px">🗑️</button></div></div>`;}}
