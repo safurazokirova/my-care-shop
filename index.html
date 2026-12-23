@@ -48,7 +48,6 @@ function closeM(){document.getElementById("modal").style.display="none";}
 function send(){
 const n=document.getElementById("uName").value,t=document.getElementById("uTel").value,a=document.getElementById("uAdr").value;
 if(!n||!t||!a) return alert("Ism, telefon va manzilni kiriting!");
-const tel=t.replace(/\D/g,"");
 if(n.trim().length<3||!/[a-zA-Zа-яА-ЯёЁўқғҳЎҚҒҲ]/.test(n)) return alert("Ismingizni to'liq kiriting (kamida 3 ta harf)!");
 if(!a||a.trim().length<4) return alert("Manzilingizni to'liq kiriting!");
 const tel=t.replace(/\D/g,"");
