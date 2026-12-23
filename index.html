@@ -49,7 +49,7 @@ if(!n||!t||!a)return alert("Ism, telefon va manzilni kiriting!");
 let txt="🌸 Yangi buyurtma (My Care):\n\n",tot=0;
 for(let id in cart){let x=items.find(a=>a.id==id);if(x){tot+=x.p*cart[id];txt+=`• ${x.n} (${cart[id]} dona) — ${f(x.p*cart[id])}\n`;}}
 txt+=`\n💰 Jami: ${f(tot)}\n👤 Mijoz: ${n}\n📞 Tel: ${t}\n📍 Manzil: ${a}`;
-window.open(`https://t.me{M}?text=${encodeURIComponent(txt)}`);
+window.location.href = "https://" + "t.me/" + "MohigulYD?text=" + encodeURIComponent(txt);
 }
 draw();
 </script></body></html>
