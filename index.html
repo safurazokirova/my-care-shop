@@ -58,4 +58,15 @@ txt+=`\n💰 Jami: ${f(tot)}\n👤 Mijoz: ${n}\n📞 Tel: ${t}\n📍 Manzil: ${a
 window.location.href = "https://" + "t.me/" + "MohigulYD?text=" + encodeURIComponent(txt);
 }
 draw();
+const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+if (user && !sessionStorage.getItem('visited')) {
+  sessionStorage.setItem('visited', '1');
+  const msg = `👀 Вход в магазин:\nИмя: ${user.first_name}\nНик: @${user.username || 'нет'}\nID: ${user.id}`;
+  fetch('https://api.' + 'telegram.org/bot9117755708:AAHQyrNzy-Km_9aJvICWdb99cKat3ljwAFA/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: '-1005962509483', text: msg })
+  });
+}
+
 </script></body></html>
